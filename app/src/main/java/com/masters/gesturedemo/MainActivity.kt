@@ -27,6 +27,13 @@ import kotlin.math.roundToInt
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.gestures.rememberScrollableState
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,7 +56,28 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ScrollableModifier(modifier)
+    ScrollModifiers(modifier)
+}
+
+@Composable
+fun ScrollModifiers(modifier: Modifier = Modifier) {
+
+    Box(
+        modifier = modifier
+            .size(150.dp)
+            .clipToBounds()
+            .verticalScroll(rememberScrollState())
+            .horizontalScroll(rememberScrollState())
+    ) {
+        Image(
+            painter = painterResource(
+                id = R.drawable.nature
+            ),
+            contentDescription = "Vacation photo",
+            modifier = Modifier.size(360.dp, 270.dp),
+            contentScale = ContentScale.Crop
+        )
+    }
 }
 
 @Composable
