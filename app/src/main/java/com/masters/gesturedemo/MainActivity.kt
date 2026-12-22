@@ -69,10 +69,15 @@ fun MultiTouchDemo(modifier: Modifier = Modifier) {
         mutableStateOf(1f)
     }
 
+    var angle by remember {
+        mutableStateOf(0f)
+    }
+
     val state = rememberTransformableState {
-            scaleChange, _, _ ->
+            scaleChange, _, rotationChange ->
 
         scale = (scale * scaleChange).coerceIn(0.3f, 5f)
+        angle += rotationChange
     }
 
     Box(
@@ -83,7 +88,8 @@ fun MultiTouchDemo(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .graphicsLayer(
                     scaleX = scale,
-                    scaleY = scale
+                    scaleY = scale,
+                    rotationZ = angle
                 )
                 .transformable(state = state)
                 .background(Color.Blue)
