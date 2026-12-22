@@ -38,6 +38,11 @@ import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.saveable.rememberSaveable
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,7 +65,100 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    MultiTouchDemo(modifier)
+
+    val demos = listOf(
+        "Click",
+        "Tap Gestures",
+        "Horizontal Drag",
+        "Free Drag",
+        "Vertical Scroll",
+        "Image Scrolling",
+        "MultiTouch"
+    )
+
+    var selected by rememberSaveable {
+        mutableStateOf(0)
+    }
+
+    var expanded by remember {
+        mutableStateOf(false)
+    }
+
+    var resetVersion by remember {
+        mutableStateOf(0)
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+
+                Button(
+                    onClick = {
+                        expanded = true
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(demos[selected])
+                }
+
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = {
+                        expanded = false
+                    }
+                ) {
+                    demos.forEachIndexed { index, name ->
+                        DropdownMenuItem(
+                            text = {
+                                Text(name)
+                            },
+                            onClick = {
+                                selected = index
+                                expanded = false
+                            }
+                        )
+                    }
+                }
+            }
+
+            OutlinedButton(
+                onClick = {
+                    resetVersion++
+                }
+            ) {
+                Text("Reset")
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .clipToBounds()
+        ) {
+            key(selected, resetVersion) {
+                when (selected) {
+                    0 -> ClickDemo()
+                    1 -> TapPressDemo()
+                    2 -> DragDemo()
+                    3 -> PointerInputDrag()
+                    4 -> ScrollableModifier()
+                    5 -> ScrollModifiers()
+                    else -> MultiTouchDemo()
+                }
+            }
+        }
+    }
 }
 
 @Composable
