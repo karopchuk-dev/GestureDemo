@@ -24,6 +24,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
+import androidx.compose.foundation.gestures.detectDragGestures
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +47,42 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    DragDemo(modifier)
+    PointerInputDrag(modifier)
+}
+
+@Composable
+fun PointerInputDrag(modifier: Modifier = Modifier) {
+
+    var xOffset by remember {
+        mutableStateOf(0f)
+    }
+
+    var yOffset by remember {
+        mutableStateOf(0f)
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+
+        Box(
+            modifier = Modifier
+                .offset {
+                    IntOffset(
+                        xOffset.roundToInt(),
+                        yOffset.roundToInt()
+                    )
+                }
+                .size(100.dp)
+                .background(Color.Blue)
+                .pointerInput(Unit) {
+                    detectDragGestures { change, distance ->
+                        change.consume()
+
+                        xOffset += distance.x
+                        yOffset += distance.y
+                    }
+                }
+        )
+    }
 }
 
 @Composable
