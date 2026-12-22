@@ -37,6 +37,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.geometry.Offset
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,11 +74,16 @@ fun MultiTouchDemo(modifier: Modifier = Modifier) {
         mutableStateOf(0f)
     }
 
+    var offset by remember {
+        mutableStateOf(Offset.Zero)
+    }
+
     val state = rememberTransformableState {
-            scaleChange, _, rotationChange ->
+            scaleChange, offsetChange, rotationChange ->
 
         scale = (scale * scaleChange).coerceIn(0.3f, 5f)
         angle += rotationChange
+        offset += offsetChange
     }
 
     Box(
@@ -89,7 +95,9 @@ fun MultiTouchDemo(modifier: Modifier = Modifier) {
                 .graphicsLayer(
                     scaleX = scale,
                     scaleY = scale,
-                    rotationZ = angle
+                    rotationZ = angle,
+                    translationX = offset.x,
+                    translationY = offset.y
                 )
                 .transformable(state = state)
                 .background(Color.Blue)
