@@ -15,6 +15,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Text
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,7 +41,47 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    ClickDemo(modifier)
+    TapPressDemo(modifier)
+}
+
+@Composable
+fun TapPressDemo(modifier: Modifier = Modifier) {
+
+    var textState by remember {
+        mutableStateOf("Waiting...")
+    }
+
+    Column(
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(10.dp)
+                .size(100.dp)
+                .background(Color.Blue)
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onPress = {
+                            textState = "onPress Detected"
+                        },
+                        onDoubleTap = {
+                            textState = "onDoubleTap Detected"
+                        },
+                        onLongPress = {
+                            textState = "onLongPress Detected"
+                        },
+                        onTap = {
+                            textState = "onTap Detected"
+                        }
+                    )
+                }
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(textState)
+    }
 }
 
 @Composable
